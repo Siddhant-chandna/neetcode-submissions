@@ -1,0 +1,21 @@
+class Solution {
+public:
+    bool checkValidString(string s) {
+        int low=0, high=0;
+        for(auto c:s){
+            if(c=='('){
+                low++;
+                high++;
+            } else if(c==')'){
+                low--;
+                high--;
+            } else{
+                low--;
+                high++;
+            }
+            if(high<0) return false;
+            low=max(0, low);
+        }
+        return low==0;
+    }
+};
